@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Simple Counter</title>
+    <style>
+        /* Basic Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .counter-container {
+            background-color: #ffffff;
+            padding: 30px 50px;
+            border-radius: 12px;
+           
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        #counter-value {
+            font-size: 64px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 20px 0;
+            transition: color 0.2s ease;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        /* Button Colors */
+        .btn-decrease {
+            background-color: #ff7675;
+            color: white;
+        }
+
+        .btn-decrease:hover {
+            background-color: #d63031;
+        }
+
+        .btn-reset {
+            background-color: #74b9ff;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background-color: #0984e3;
+        }
+
+        .btn-increase {
+            background-color: #55efc4;
+            color: #2d3436;
+        }
+
+        .btn-increase:hover {
+            background-color: #00b894;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="counter-container">
+        <h1>Counter</h1>
+        <!-- এই ডিভটিতে মূল সংখ্যাটি থাকবে -->
+        <div id="counter-value">0</div>
+        
+        <div class="btn-group">
+            <button class="btn btn-decrease" id="decrease-btn">Decrease</button>
+            <button class="btn btn-reset" id="reset-btn">Reset</button>
+            <button class="btn btn-increase" id="increase-btn">Increase</button>
+        </div>
+    </div>
+
+    <script>
+        // ১. প্রয়োজনীয় এলিমেন্টগুলো জাভাস্ক্রিপ্টে সিলেক্ট করা
+        const counterValue = document.getElementById('counter-value');
+        const decreaseBtn = document.getElementById('decrease-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const increaseBtn = document.getElementById('increase-btn');
+
+        // ২. কাউন্টারের প্রাথমিক ভ্যালু সেট করা
+        let count = 0;
+
+        // ৩. বাটনগুলোর জন্য ইভেন্ট লিসেনার (Event Listener) যোগ করা
+
+        // Increase বাটনের কাজ
+        increaseBtn.addEventListener('click', () => {
+            count++;
+            updateDisplay();
+        });
+
+        // Decrease বাটনের কাজ
+        decreaseBtn.addEventListener('click', () => {
+            count--;
+            updateDisplay();
+        });
+
+        // Reset বাটনের কাজ
+        resetBtn.addEventListener('click', () => {
+            count = 0;
+            updateDisplay();
+        });
+
+        // ৪. স্ক্রিনে কাউন্টারের মান আপডেট করার এবং কালার চেঞ্জ করার ফাংশন
+        function updateDisplay() {
+            counterValue.textContent = count;
+
+            // সংখ্যা পজিটিভ হলে সবুজ, নেগেটিভ হলে লাল আর শূন্য হলে কালো দেখাবে
+            if (count > 0) {
+                counterValue.style.color = '#00b894';
+            } else if (count < 0) {
+                counterValue.style.color = '#d63031';
+            } else {
+                counterValue.style.color = '#2c3e50';
+            }
+        }
+    </script>
+
+</body>
+</html>
